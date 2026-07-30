@@ -1,0 +1,6 @@
+{
+  "name": "ZamZam Ghee Shop - জমজম ঘি শপ",
+  "description": "খাঁটি ঘি ও খাঁটি সরিষার তেল কেনার বিশ্বস্ত অনলাইন শপ এবং অ্যাডমিন ম্যানেজমেন্ট সিস্টেম।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
