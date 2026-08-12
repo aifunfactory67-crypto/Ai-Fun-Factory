@@ -1,118 +1,80 @@
 {
   "entities": {
-    "product": {
-      "title": "Product",
-      "description": "Store product entry",
+    "users": {
+      "title": "users",
+      "description": "Registered users on OnlineBDTask",
       "type": "object",
       "properties": {
-        "title": { "type": "string", "maxLength": 150 },
-        "category": { "type": "string", "enum": ["ghee", "oil", "combo"] },
-        "description": { "type": "string", "maxLength": 1000 },
-        "image": { "type": "string", "maxLength": 50000 },
-        "videoUrl": { "type": "string", "maxLength": 1000 },
-        "videoType": { "type": "string", "enum": ["youtube", "mp4", "embed"] },
-        "price": { "type": "number" },
-        "discountPrice": { "type": "number" },
-        "unit": { "type": "string", "maxLength": 50 },
-        "stock": { "type": "number" },
-        "isAvailable": { "type": "boolean" },
-        "isFeatured": { "type": "boolean" },
-        "createdAt": { "type": "string" }
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "balance": { "type": "number" },
+        "earnings": { "type": "number" },
+        "status": { "type": "string" }
       },
-      "required": ["title", "category", "price", "isAvailable"]
+      "required": ["id", "name", "email", "role"]
     },
-    "user": {
-      "title": "User",
-      "description": "User profile entry",
+    "jobs": {
+      "title": "jobs",
+      "description": "Micro-job campaigns",
       "type": "object",
       "properties": {
-        "name": { "type": "string", "maxLength": 100 },
-        "phone": { "type": "string", "maxLength": 20 },
-        "email": { "type": "string", "maxLength": 100 },
-        "address": { "type": "string", "maxLength": 300 },
-        "district": { "type": "string", "maxLength": 100 },
-        "role": { "type": "string", "enum": ["user", "admin"] },
-        "status": { "type": "string", "enum": ["active", "blocked"] },
-        "createdAt": { "type": "string" }
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "status": { "type": "string" }
       },
-      "required": ["name", "email", "role", "status"]
+      "required": ["id", "title"]
     },
-    "order": {
-      "title": "Order",
-      "description": "Customer order entry",
+    "jobProofs": {
+      "title": "jobProofs",
+      "description": "Submitted work proofs",
       "type": "object",
       "properties": {
-        "orderNumber": { "type": "string", "maxLength": 50 },
-        "userId": { "type": "string", "maxLength": 100 },
-        "customerName": { "type": "string", "maxLength": 100 },
-        "customerPhone": { "type": "string", "maxLength": 20 },
-        "customerAddress": { "type": "string", "maxLength": 300 },
-        "deliveryZone": { "type": "string", "enum": ["dhaka_inside", "pabna_inside", "outside_dhaka"] },
-        "deliveryCharge": { "type": "number" },
-        "subtotal": { "type": "number" },
-        "totalAmount": { "type": "number" },
-        "paymentMethod": { "type": "string", "enum": ["bkash", "nagad", "rocket", "upay", "cod"] },
-        "senderMobile": { "type": "string", "maxLength": 20 },
-        "trxId": { "type": "string", "maxLength": 50 },
-        "orderNote": { "type": "string", "maxLength": 500 },
-        "status": { "type": "string", "enum": ["pending", "processing", "shipped", "delivered", "cancelled"] },
-        "createdAt": { "type": "string" }
+        "id": { "type": "string" },
+        "jobId": { "type": "string" },
+        "workerId": { "type": "string" }
       },
-      "required": ["orderNumber", "customerName", "customerPhone", "customerAddress", "totalAmount", "paymentMethod", "status"]
+      "required": ["id", "jobId", "workerId"]
     },
-    "shopSettings": {
-      "title": "ShopSettings",
-      "description": "Global shop metadata and contact settings",
+    "deposits": {
+      "title": "deposits",
+      "description": "Deposit requests",
       "type": "object",
       "properties": {
-        "storeName": { "type": "string", "maxLength": 100 },
-        "ownerName": { "type": "string", "maxLength": 100 },
-        "adminPhoto": { "type": "string", "maxLength": 50000 },
-        "address": { "type": "string", "maxLength": 300 },
-        "phone": { "type": "string", "maxLength": 20 },
-        "whatsapp": { "type": "string", "maxLength": 20 },
-        "imo": { "type": "string", "maxLength": 20 },
-        "bkashNumber": { "type": "string", "maxLength": 20 },
-        "nagadNumber": { "type": "string", "maxLength": 20 },
-        "rocketNumber": { "type": "string", "maxLength": 20 },
-        "upayNumber": { "type": "string", "maxLength": 20 },
-        "storeTagline": { "type": "string", "maxLength": 200 },
-        "noticeBanner": { "type": "string", "maxLength": 300 }
+        "id": { "type": "string" },
+        "userId": { "type": "string" }
       },
-      "required": ["storeName", "ownerName", "phone"]
+      "required": ["id", "userId"]
     },
-    "deliveryRates": {
-      "title": "DeliveryRates",
-      "description": "Zone based delivery charges",
+    "withdrawals": {
+      "title": "withdrawals",
+      "description": "Withdrawal requests",
       "type": "object",
       "properties": {
-        "dhaka_inside": { "type": "number" },
-        "pabna_inside": { "type": "number" },
-        "outside_dhaka": { "type": "number" }
+        "id": { "type": "string" },
+        "userId": { "type": "string" }
       },
-      "required": ["dhaka_inside", "pabna_inside", "outside_dhaka"]
-    }
-  },
-  "firestore": {
-    "/products/{productId}": {
-      "schema": { "$ref": "#/entities/product" },
-      "description": "Collection of store products"
+      "required": ["id", "userId"]
     },
-    "/users/{userId}": {
-      "schema": { "$ref": "#/entities/user" },
-      "description": "Collection of user profiles"
+    "siteSettings": {
+      "title": "siteSettings",
+      "description": "Global website settings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" }
+      },
+      "required": ["id"]
     },
-    "/orders/{orderId}": {
-      "schema": { "$ref": "#/entities/order" },
-      "description": "Collection of customer orders"
-    },
-    "/settings/shop": {
-      "schema": { "$ref": "#/entities/shopSettings" },
-      "description": "Single document for shop settings"
-    },
-    "/settings/delivery": {
-      "schema": { "$ref": "#/entities/deliveryRates" },
-      "description": "Single document for delivery rates"
+    "paymentGateways": {
+      "title": "paymentGateways",
+      "description": "Payment gateways configuration",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" }
+      },
+      "required": ["id"]
     }
   }
 }
